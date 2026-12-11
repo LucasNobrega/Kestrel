@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kestrel</title>
+</head>
+<body>
+  <h1>Hello from Kestrel</h1>
+  <p>Core version: <span id="version">…</span></p>
+  <script>
+    fetch("/version").then(r => r.text()).then(v => document.getElementById("version").textContent = v);
+  </script>
+</body>
+</html>

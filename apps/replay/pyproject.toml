@@ -1,0 +1,10 @@
+[project]
+name = "kestrel-replay"
+version = "0.1.0"
+description = "Replayer: 3D replay of datasets and pipeline output (Rerun)"
+requires-python = ">=3.12"
+dependencies = ["kestrel"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,10 @@
+.git
+.venv
+build
+**/build
+**/__pycache__
+**/.gradle
+data
+outputs
+pm
+dist

@@ -1,0 +1,15 @@
+# docker compose up --build pipeline   -> http://localhost:8000
+# docker compose run --build sim       (likewise replay)
+# docker compose run --build android  -> dist/*.apk (install with adb)
+services:
+  pipeline:
+    build: { context: ., dockerfile: apps/pipeline/Dockerfile }
+    ports: ["8000:8000"]
+  sim:
+    build: { context: ., dockerfile: apps/sim/Dockerfile }
+  replay:
+    build: { context: ., dockerfile: apps/replay/Dockerfile }
+  android:
+    build: apps/android
+    volumes: ["./dist:/dist"]
+    profiles: [build]   # not a service; only runs when asked

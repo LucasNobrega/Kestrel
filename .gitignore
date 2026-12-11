@@ -66,3 +66,30 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Kestrel
+# recordings, calibration captures (large, local only)
+data/
+# pipeline / sim results, .rrd replays
+outputs/
+# local agent skills and settings
+.claude/skills/
+.claude/settings.local.json
+# local project management (tickets, notes)
+pm/
+# detector models (exported with ultralytics, see apps/android/README.md)
+*.tflite
+*.pt
+# Gradle / Android
+.gradle/
+local.properties
+dist/

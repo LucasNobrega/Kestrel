@@ -1,0 +1,22 @@
+# Workspace root (virtual: not a package itself). Members live in packages/ and apps/.
+[tool.uv.workspace]
+members = ["packages/*", "apps/*"]
+# C++ and Kotlin apps build with CMake / Gradle, not uv.
+exclude = ["apps/android", "apps/pipeline"]
+
+[tool.uv.sources]
+kestrel = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "apps"]
+addopts = ["--import-mode=importlib"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

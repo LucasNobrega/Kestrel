@@ -1,0 +1,10 @@
+[project]
+name = "kestrel-sim"
+version = "0.1.0"
+description = "Simulator: synthetic scenes and Monte Carlo validation of the J Σ Jᵀ uncertainty model"
+requires-python = ">=3.12"
+dependencies = ["kestrel"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

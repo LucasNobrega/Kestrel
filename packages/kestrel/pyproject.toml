@@ -1,0 +1,23 @@
+[project]
+name = "kestrel"
+version = "0.1.0"
+description = "Core library (C++ with Python bindings): camera model, frames, geolocation, uncertainty, tracking, metrics"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["scikit-build-core>=0.10", "nanobind>=2.4"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+wheel.packages = ["python/kestrel"]
+build-dir = "build/{wheel_tag}"
+
+# Rebuild the extension on `uv run`/`uv sync` whenever C++ sources change.
+[tool.uv]
+cache-keys = [
+  { file = "pyproject.toml" },
+  { file = "CMakeLists.txt" },
+  { file = "include/**/*.hpp" },
+  { file = "src/**/*.cpp" },
+]

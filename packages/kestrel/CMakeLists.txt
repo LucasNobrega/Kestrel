@@ -1,0 +1,20 @@
+# Core library. Built by the top-level CMakeLists (pipeline + C++ tests)
+# and standalone by scikit-build-core (Python extension kestrel._core).
+cmake_minimum_required(VERSION 3.24)
+project(kestrel_core LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+file(GLOB KESTREL_CORE_SOURCES CONFIGURE_DEPENDS src/*.cpp)
+list(REMOVE_ITEM KESTREL_CORE_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/bindings.cpp)
+add_library(kestrel_core STATIC ${KESTREL_CORE_SOURCES})
+target_include_directories(kestrel_core PUBLIC include)
+set_target_properties(kestrel_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+if(SKBUILD)
+  find_package(Python 3.12 COMPONENTS Interpreter Development.Module REQUIRED)
+  find_package(nanobind CONFIG REQUIRED)
+  nanobind_add_module(_core src/bindings.cpp)
+  target_link_libraries(_core PRIVATE kestrel_core)
+  install(TARGETS _core LIBRARY DESTINATION kestrel)
+endif()
